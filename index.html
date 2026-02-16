@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau Périodique des Éléments</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tableau Périodique des Éléments</h1>
+            <div class="controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Rechercher un élément...">
+                </div>
+                <button id="darkModeToggle" class="icon-btn" title="Mode sombre/clair">
+                    <span class="icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" data-category="all">Tous</button>
+            <button class="filter-btn" data-category="nonmetal">Non-métaux</button>
+            <button class="filter-btn" data-category="noble-gas">Gaz nobles</button>
+            <button class="filter-btn" data-category="alkali-metal">Alcalins</button>
+            <button class="filter-btn" data-category="alkaline-earth">Alcalino-terreux</button>
+            <button class="filter-btn" data-category="metalloid">Métalloïdes</button>
+            <button class="filter-btn" data-category="halogen">Halogènes</button>
+            <button class="filter-btn" data-category="metal">Métaux de transition</button>
+            <button class="filter-btn" data-category="post-transition">Métaux pauvres</button>
+            <button class="filter-btn" data-category="lanthanide">Lanthanides</button>
+            <button class="filter-btn" data-category="actinide">Actinides</button>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item"><span class="legend-color nonmetal"></span> Non-métaux</div>
+            <div class="legend-item"><span class="legend-color noble-gas"></span> Gaz nobles</div>
+            <div class="legend-item"><span class="legend-color alkali-metal"></span> Alcalins</div>
+            <div class="legend-item"><span class="legend-color alkaline-earth"></span> Alcalino-terreux</div>
+            <div class="legend-item"><span class="legend-color metalloid"></span> Métalloïdes</div>
+            <div class="legend-item"><span class="legend-color halogen"></span> Halogènes</div>
+            <div class="legend-item"><span class="legend-color metal"></span> Métaux de transition</div>
+            <div class="legend-item"><span class="legend-color post-transition"></span> Métaux pauvres</div>
+            <div class="legend-item"><span class="legend-color lanthanide"></span> Lanthanides</div>
+            <div class="legend-item"><span class="legend-color actinide"></span> Actinides</div>
+        </div>
+
+        <div id="periodicTable" class="periodic-table"></div>
+
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="elementDetails"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="elements-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

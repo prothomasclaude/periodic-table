@@ -1,0 +1,405 @@
+:root {
+    --bg-color: #f5f5f5;
+    --text-color: #333;
+    --header-bg: #2c3e50;
+    --card-bg: #fff;
+    --border-color: #ddd;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --hover-shadow: rgba(0, 0, 0, 0.2);
+
+    /* Element categories colors */
+    --nonmetal: #66d9a8;
+    --noble-gas: #9d6fdb;
+    --alkali-metal: #ff5a68;
+    --alkaline-earth: #ffb366;
+    --metalloid: #70d6a3;
+    --halogen: #ff7875;
+    --metal: #5b9dd9;
+    --post-transition: #8b8ba8;
+    --lanthanide: #fa8ec4;
+    --actinide: #ff85b3;
+    --unknown: #b0b0b0;
+}
+
+body.dark-mode {
+    --bg-color: #1a1a1a;
+    --text-color: #e0e0e0;
+    --header-bg: #0d1b2a;
+    --card-bg: #2d2d2d;
+    --border-color: #444;
+    --shadow: rgba(0, 0, 0, 0.3);
+    --hover-shadow: rgba(0, 0, 0, 0.5);
+
+    /* Darker saturated colors for dark mode */
+    --nonmetal: #2d9970;
+    --noble-gas: #7b4abf;
+    --alkali-metal: #d9334a;
+    --alkaline-earth: #d98a42;
+    --metalloid: #3eaa78;
+    --halogen: #e5514f;
+    --metal: #3d7bb8;
+    --post-transition: #6a6a8a;
+    --lanthanide: #d65a9a;
+    --actinide: #d9567d;
+    --unknown: #6a6a6a;
+}
+
+body.dark-mode .element {
+    color: #f0f0f0;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    background: var(--header-bg);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.search-box input {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    width: 250px;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 20px;
+    transition: background 0.3s;
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.filter-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 15px;
+    border: 2px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-color);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s;
+}
+
+.filter-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px var(--shadow);
+}
+
+.filter-btn.active {
+    background: var(--header-bg);
+    color: white;
+    border-color: var(--header-bg);
+}
+
+.legend {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    font-size: 12px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    border: 1px solid var(--border-color);
+}
+
+.periodic-table {
+    display: grid;
+    grid-template-columns: repeat(18, 1fr);
+    gap: 4px;
+    margin-bottom: 20px;
+}
+
+.element {
+    aspect-ratio: 1;
+    background: var(--card-bg);
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+    padding: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    position: relative;
+    min-height: 80px;
+    color: #1a1a1a;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.element:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px var(--hover-shadow);
+    z-index: 10;
+}
+
+.element.dimmed {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.element.hidden {
+    display: none;
+}
+
+.atomic-number {
+    font-size: 10px;
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    font-weight: 600;
+}
+
+.symbol {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.name {
+    font-size: 11px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.atomic-mass {
+    font-size: 10px;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+/* Category colors */
+.element.nonmetal { background-color: var(--nonmetal); }
+.element.noble-gas { background-color: var(--noble-gas); }
+.element.alkali-metal { background-color: var(--alkali-metal); }
+.element.alkaline-earth { background-color: var(--alkaline-earth); }
+.element.metalloid { background-color: var(--metalloid); }
+.element.halogen { background-color: var(--halogen); }
+.element.metal { background-color: var(--metal); }
+.element.post-transition { background-color: var(--post-transition); }
+.element.lanthanide { background-color: var(--lanthanide); }
+.element.actinide { background-color: var(--actinide); }
+.element.unknown { background-color: var(--unknown); }
+
+.legend-color.nonmetal { background-color: var(--nonmetal); }
+.legend-color.noble-gas { background-color: var(--noble-gas); }
+.legend-color.alkali-metal { background-color: var(--alkali-metal); }
+.legend-color.alkaline-earth { background-color: var(--alkaline-earth); }
+.legend-color.metalloid { background-color: var(--metalloid); }
+.legend-color.halogen { background-color: var(--halogen); }
+.legend-color.metal { background-color: var(--metal); }
+.legend-color.post-transition { background-color: var(--post-transition); }
+.legend-color.lanthanide { background-color: var(--lanthanide); }
+.legend-color.actinide { background-color: var(--actinide); }
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s;
+}
+
+.modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideIn 0.3s;
+    box-shadow: 0 10px 40px var(--shadow);
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--text-color);
+    transition: color 0.3s;
+}
+
+.close:hover {
+    color: #e74c3c;
+}
+
+#elementDetails h2 {
+    margin-bottom: 20px;
+    color: var(--text-color);
+    border-bottom: 3px solid var(--header-bg);
+    padding-bottom: 10px;
+}
+
+#elementDetails .detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#elementDetails .detail-row:last-child {
+    border-bottom: none;
+}
+
+#elementDetails .detail-label {
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+#elementDetails .detail-value {
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+    .periodic-table {
+        grid-template-columns: repeat(18, minmax(50px, 1fr));
+    }
+
+    .symbol {
+        font-size: 20px;
+    }
+
+    .name {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .search-box input {
+        width: 100%;
+    }
+
+    .periodic-table {
+        gap: 2px;
+    }
+
+    .element {
+        min-height: 60px;
+        padding: 4px;
+    }
+
+    .symbol {
+        font-size: 16px;
+    }
+
+    .name,
+    .atomic-mass {
+        display: none;
+    }
+
+    .filter-bar {
+        gap: 5px;
+    }
+
+    .filter-btn {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+}
